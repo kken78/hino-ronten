@@ -3,6 +3,8 @@
 このリポジトリは、滋賀県日野町の計画・予算・議会の公開資料を横断する「論点ノート」（非公式）。
 規範は `LINK_SCHEMA.md`、設計判断の経緯は `DESIGN.md`、設計の見立てとその状態は `docs/kasetsu.md`。迷ったらこの順に読む。
 
+**このリポジトリでの作業は 2026-11-18 に閉じた**（「現在の状態」の最後の項目。hino-context の docs/hoshin.md §8）。論点ノートは hino-context で作り直している。このリポジトリは、経過と確定済みの台帳の保存先として残し、新しい記録は足さない。hino-context は、このリポジトリを inputs.lock.json でコミット 1c34ba0 に固定し、ref/ の4表・records/ の6表（confirmed の行だけ）・links/fuhyo-years.tsv の11表を読む。閉じた時点で未確認（candidate）の行は、records/ に 616（yaritori 291・nozoki 297・taio 28）、links/ に 289（mention 39・hosei-fuhyo 159・gian-yosan 91）ある。このうち hosei-fuhyo の 159 行と gian-yosan の 91 行は、扱いが文書に書かれていない。以下の手順と「現在の状態」は、閉じるまでの記録である。
+
 やりとりは必ず日本語で行う（依頼者の指定）。作業中の説明、最後の報告、コミットメッセージ、
 プルリクエストの本文はすべて日本語で書く。PCで実行するコマンドやファイルの場所はフルパス
 （`/home/kken78/GitHub/hino-ronten/…`）で書き、ブラウザで開くものは `file:///…` の形で示す。
@@ -16,7 +18,7 @@
    - 人が決めるもの：題材の範囲、事項（論点）の名前、事項と分類の体系・枠組みの対応、問い・質疑・報告と事項の対応、言及の台帳（`links/`）の確定。ツールと生成AIが作るのは candidate までで、confirmed・rejected は、不変の制約11 の出どころのどれかによって人の責任で付ける（DESIGN.md ADR-2・ADR-31）
    - 未確認のものの出し方：言及の台帳は、confirmed だけを出力に使う。問い・質疑・報告と事項の対応と、町の資料の記載は、candidate も【未確認】の印を付けて出してよい。印が指すのは対応や分類で、引いた原文ではないことを、印の説明に書く
 3. 文書が先：キー・列・状態・正規化・照合の規則を変えるときは、`LINK_SCHEMA.md` を先に改定し、検査 → 生成の順で実装を追従させる。設計判断を変えるときは `DESIGN.md` に ADR を追加する。文書と実装は別のコミットにする
-4. 入力は読むだけ：council-dashboard・hino-council-search・shiga-hino-plans には書き込まない。読むのは `inputs.lock.json` の SHA のデータだけ（ADR-1）。入力側の不具合を見つけたら、このリポジトリで補正せずに報告する
+4. 入力は読むだけ：council-dashboard・hino-council-search・shiga-hino-plans・hino-town-docs（ADR-14 で加えた）には書き込まない。読むのは `inputs.lock.json` の SHA のデータだけ（ADR-1）。入力側の不具合を見つけたら、このリポジトリで補正せずに報告する
 5. 位置依存のキーを信頼しない：sid と node（事業の key）は `LINK_SCHEMA.md` §5 の照合を通してから使う（ADR-4）
 6. 序列化しない：議員を件数で並べたり比べたりする出力を作らない（council-dashboard `docs/EDITORIAL_POLICY.md`）
 7. 手抜き禁止：検査を飛ばさない。エラーを握りつぶさない。失敗は件数と該当行を示して止める
